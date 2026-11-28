@@ -50,12 +50,12 @@ export const projects: Project[] = [
   },
   {
     id: '8',
-    name: 'FinanceFlow | Organização de finanças pessoais',
+    name: 'FinanceFlow | Finanças para pessoa física e MEI',
     category: 'main',
     problem:
-      'Extratos bancários são uma bagunça: cada banco exporta em um formato, as transações não vêm categorizadas e fica difícil saber para onde o dinheiro vai e se o orçamento do mês está sob controle.',
+      'Extratos bancários não mostram com clareza para onde vai o dinheiro, e quem é MEI ainda precisa separar as contas pessoais das da empresa, acompanhar o limite de faturamento e não perder os prazos das obrigações.',
     solution:
-      'Desenvolvi do zero, do banco de dados ao deploy, uma aplicação full stack que importa extratos em CSV, XLSX, XLS e OFX (com detecção automática de colunas, revisão antes de confirmar, detecção de duplicadas e opção de desfazer), categoriza automaticamente por regras de texto ou regex, lança transações recorrentes, controla orçamentos mensais com alertas em 80% e 100% do limite e mostra tudo em dashboards e relatórios com exportação em CSV. Cada usuário enxerga só os próprios dados.',
+      'Desenvolvi do banco de dados ao deploy uma aplicação full stack que importa extratos bancários, controla orçamentos e mostra tudo em dashboard e relatórios, com perfis separados para pessoa física e MEI. No modo MEI, ela acompanha o limite de faturamento com projeção e alertas, monta o calendário do DAS e da declaração anual e gera um relatório de apoio à declaração com exportação em PDF.',
     technologies: [
       'React',
       'TypeScript',
@@ -65,30 +65,35 @@ export const projects: Project[] = [
       'Storybook',
       'NestJS',
       'Prisma',
-      'PostgreSQL (Neon)',
+      'PostgreSQL',
       'Zod',
       'JWT',
-      'Docker',
       'Playwright',
+      'Docker',
       'GitHub Actions',
-      'Render'
+      'Render',
+      'Neon'
     ],
     highlights: [
-      'Importação de extratos em CSV, XLSX, XLS e OFX, com mapeamento de colunas, revisão, detecção de duplicadas e desfazer',
-      'Gestão completa: contas, categorias, transações (Pix, débito e crédito), parcelamento, tags e anexo de comprovantes',
-      'Automação: regras de categorização por texto ou regex e transações recorrentes lançadas automaticamente',
-      'Orçamentos mensais por categoria com alertas ao chegar em 80% e 100% do limite',
-      'Dashboard com saldo, comparação com o mês anterior, gráficos por categoria e fluxo mensal, e relatórios em CSV',
-      'Contas de usuário com JWT e refresh token rotativo, recuperação de senha por e-mail e exclusão de conta',
-      'Segurança: senhas com hash, rate limiting, Helmet, CORS restrito e isolamento de dados por usuário',
-      'Front em Atomic Design com Storybook; validação Zod compartilhada entre front e back em um monorepo',
-      'Testes unitários, e2e da API com banco real e fluxos no navegador com Playwright; CI no GitHub Actions',
-      'Docker e docker compose, deploy na Render (Blueprint) e PostgreSQL serverless no Neon'
+      'Importação de extratos em CSV, XLSX, XLS e OFX, com revisão, detecção de duplicadas e opção de desfazer',
+      'Contas, categorias, transações (Pix, débito e crédito), parcelas, recorrências, tags e comprovantes',
+      'Regras de categorização, orçamentos com alertas em 80% e 100%, dashboard e relatórios',
+      'Perfis separados para pessoa física e MEI, com validação de CNPJ (inclusive alfanumérico)',
+      'Termômetro do limite de faturamento, com cálculo proporcional no ano de abertura, projeção e alertas por nível',
+      'Transferências entre perfis (pró-labore), que não contam como receita, despesa ou faturamento',
+      'Calendário do DAS e da declaração anual considerando dias úteis, com lembretes e atrasos em destaque',
+      'Relatório de apoio à declaração anual, com valores prontos para copiar e exportação em PDF',
+      'Front em Atomic Design com Storybook e schemas Zod compartilhados com o back em um monorepo',
+      'Cálculos de limite, calendário e relatório em funções puras, separadas do banco, com valores do MEI em centavos inteiros',
+      'Migração dos registros existentes para o modelo de perfis, com scripts de reversão testados',
+      'Mais de 200 testes automatizados: unitários, API com banco real e fluxos no navegador com Playwright',
+      'JWT com refresh rotativo, isolamento por usuário e perfil, Docker, CI no GitHub Actions, Render e Neon'
     ],
     image: { src: '/projects/financeflow.png', alt: 'Dashboard do FinanceFlow com saldo, receitas, despesas e gastos por categoria', width: 1900, height: 939 },
     metrics: [
-      { value: '4', label: 'formatos de extrato importados' },
-      { value: '80% / 100%', label: 'alertas de orçamento' }
+      { value: '200+', label: 'testes automatizados' },
+      { value: 'PF + MEI', label: 'perfis separados' },
+      { value: '4', label: 'formatos de extrato importados' }
     ],
     demoUrl: 'https://financeflow-web-udqr.onrender.com',
     repoUrl: 'https://github.com/devJPMello/FinanceFlow'
