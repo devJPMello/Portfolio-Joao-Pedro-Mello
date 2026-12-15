@@ -2,6 +2,7 @@ export interface Project {
   id: string;
   name: string;
   category: 'main' | 'contribution' | 'ai';
+  summary?: string;
   problem?: string;
   solution?: string;
   technologies: string[];
@@ -102,42 +103,43 @@ export const projects: Project[] = [
     id: '9',
     name: 'Bomba Certa | Mapa colaborativo de preços de combustível',
     category: 'main',
+    summary:
+      'Mapa colaborativo de preços de combustível em Palmas-TO, feito com React, NestJS e PostGIS. Mostra o posto mais barato perto de você, o histórico de preços e permite reportar valores.',
     problem:
       'Quem abastece em Palmas-TO não tem como saber qual posto está mais barato por perto, e os preços mudam o tempo todo, o que deixa qualquer lista estática desatualizada.',
     solution:
-      'Desenvolvi um mapa colaborativo em que o usuário vê os postos num raio ao redor, ordenados do mais barato ao mais caro, e reporta ou confirma preços para manter os dados atualizados. Preços muito fora da mediana da cidade ficam pendentes até serem confirmados por outros usuários, e é possível criar alertas de preço. É um monorepo com API em NestJS 11, Prisma e PostgreSQL/PostGIS (consultas de raio com ST_DWithin e índice GIST), filas BullMQ/Redis para os alertas e a importação mensal de dados da ANP, e front em React 19 com Leaflet, PWA com modo offline e app Expo (React Native).',
+      'Uma aplicação web colaborativa que mostra onde abastecer mais barato. O motorista vê o posto com o menor preço perto dele, compara os demais em lista ou no mapa, consulta o histórico de cada posto e informa o preço que viu na bomba. A versão publicada é uma demonstração, com preços fictícios.',
     technologies: [
-      'NestJS 11',
-      'Prisma',
-      'PostgreSQL + PostGIS',
-      'BullMQ',
-      'Redis',
-      'JWT',
       'React 19',
+      'TypeScript',
       'Vite',
       'Tailwind CSS 4',
+      'TanStack Query',
       'Leaflet',
-      'PWA',
       'Storybook',
+      'NestJS',
+      'Prisma',
+      'PostgreSQL + PostGIS',
+      'Redis',
+      'BullMQ',
       'Expo (React Native)',
-      'GitHub Actions',
+      'Zod',
+      'pnpm workspaces',
       'Render',
       'Neon'
     ],
     highlights: [
-      'Mapa com os postos num raio ao redor, ordenados do mais barato ao mais caro',
-      'Preços reportados e confirmados pelos usuários; valores fora da mediana da cidade ficam pendentes até serem confirmados',
-      'Alertas de preço e importação mensal de dados da ANP processados em filas com BullMQ e Redis',
-      'Consultas geoespaciais de raio com PostGIS (ST_DWithin e índice GIST)',
-      'Autenticação com JWT e refresh tokens rotativos',
-      'Front em React 19, Vite, Tailwind 4 e Leaflet, instalável como PWA e com modo offline',
-      'Storybook com testes de acessibilidade (axe) e app mobile em Expo (React Native)',
-      'Testes unitários e de integração contra Postgres e Redis reais, com CI no GitHub Actions',
-      'Deploy gratuito: Render (API e site) e Neon (banco)'
+      'Busca por raio com PostGIS, ordenada por preço ou distância',
+      'Reportes colaborativos: um preço fora da faixa usual só entra depois de confirmado por outros usuários',
+      'Alertas quando o combustível atinge o preço desejado',
+      'Postos reais do OpenStreetMap e importação dos dados abertos da ANP',
+      'Interface responsiva, com tema claro e escuro e testes de acessibilidade',
+      'App mobile em Expo no mesmo monorepo, com schemas Zod compartilhados',
+      'Testes automatizados, com deploy no Render e banco no Neon'
     ],
-    image: { src: '/projects/bombacerta.webp', alt: 'Mapa do Bomba Certa com postos de Palmas-TO e preços de combustível', width: 1568, height: 772 },
+    image: { src: '/projects/bombacerta-mapa.png', alt: 'Bomba Certa mostrando a gasolina mais barata perto e o mapa de postos de Palmas (preços de demonstração)', width: 1900, height: 942 },
     metrics: [
-      { value: 'PWA', label: 'com modo offline' },
+      { value: 'PostGIS', label: 'busca de postos por raio' },
       { value: 'Web + Mobile', label: 'React e Expo (React Native)' }
     ],
     demoUrl: 'https://bomba-certa-web.onrender.com',

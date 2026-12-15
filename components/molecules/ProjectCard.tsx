@@ -15,7 +15,7 @@ interface Props {
 }
 
 export default function ProjectCard({ project, highlightAI = false, onOpen }: Props) {
-  const summary = project.problem ?? project.solution
+  const summary = project.summary ?? project.problem ?? project.solution
 
   return (
     <Card
