@@ -146,52 +146,49 @@ export const projects: Project[] = [
   },
   {
     id: '10',
-    name: 'Racha | Divisão de contas em grupo com Pix',
+    name: 'Radar | Agregador de vagas de tecnologia com IA',
     category: 'main',
     problem:
-      'Em viagens e apartamentos compartilhados, cada pessoa paga uma coisa e no fim é difícil saber quem deve para quem, sem fazer um monte de transferências nem errar centavos.',
+      'Procurar vaga de tecnologia significa ler muito anúncio repetido ou que não combina com o seu perfil, e adaptar o currículo para cada um.',
     solution:
-      'Desenvolvi um app em que cada pessoa lança o que pagou, o sistema calcula os saldos, mostra quem deve para quem com o menor número de transferências e gera um Pix copia e cola com QR Code para quitar (o app só gera o código, não processa pagamentos). O projeto reúne API, aplicação web e app mobile em um monorepo TypeScript, com a mesma validação Zod nos três.',
+      'O Radar reúne vagas de várias fontes, remove duplicadas e extrai com IA o que cada uma realmente pede, como nível, experiência, stack e salário. Cada vaga recebe uma nota de 0 a 100 conforme o seu perfil. Para as vagas interessantes, o app analisa o currículo e sugere ajustes, com uma regra: a IA não pode inventar experiência, tecnologia ou cargo. Cada sugestão passa por uma verificação no código e só entra com a sua aprovação. As candidaturas são acompanhadas em um quadro kanban, com agenda e painel de métricas.',
     technologies: [
       'TypeScript',
-      'NestJS',
-      'Prisma',
-      'PostgreSQL',
       'React',
       'Vite',
       'Tailwind CSS',
-      'TanStack Query',
-      'React Hook Form',
+      'NestJS',
+      'Prisma',
+      'PostgreSQL',
+      'pgvector',
+      'Redis',
+      'BullMQ',
       'Zod',
-      'React Native',
-      'Expo',
-      'Jest',
-      'Vitest',
+      'Google Gemini',
       'Docker',
       'GitHub Actions',
-      'Render',
-      'Neon'
+      'Render'
     ],
     highlights: [
-      'Cadastro, login e grupos com convite por link',
-      'Divisão igual, por valor exato, porcentagem ou partes',
-      'Saldos e registro de pagamentos, inclusive parciais, com Pix copia e cola e QR Code',
-      'Feed de atividades e gráficos de gastos',
-      'Web responsiva com tema claro e escuro e app mobile com as mesmas funções',
-      'Simplificação de dívidas: número mínimo de transferências com programação dinâmica até 16 pessoas com saldo, e algoritmo guloso acima disso',
-      'Dinheiro sem erro de arredondamento: valores em centavos inteiros e distribuição determinística das sobras',
-      'Consistência: transações, controle de versão na edição e criação de despesa sem duplicidade',
-      'Segurança: argon2id, JWT com refresh token rotativo e limite de tentativas',
-      'Mais de 800 testes automatizados e CI no GitHub Actions'
+      'Coleta automática de vagas, sem scraping, com deduplicação',
+      'Nota de compatibilidade com o que você tem e o que falta',
+      'Alerta de vaga "júnior só no título"',
+      'Análise e ajuste de currículo, carta de apresentação e exportação em PDF',
+      'Kanban de candidaturas, agenda e painel com funil',
+      'Pipeline assíncrono em filas: coleta, normalização, deduplicação, extração, embeddings e nota',
+      'Busca por semelhança com pgvector',
+      'Proteção contra invenções da IA no currículo, coberta por testes',
+      'Segurança: refresh token de uso único em cookie HttpOnly, senhas com Argon2id e dados de currículo fora dos logs',
+      'Limite diário de tokens de IA e troca de provedor (Gemini ou OpenAI)',
+      'Cerca de 590 testes automatizados e CI no GitHub Actions'
     ],
-    image: { src: '/projects/racha-grupo.png', alt: 'Grupo de viagem no Racha com despesas divididas e valor a receber', width: 1440, height: 900 },
+    image: { src: '/projects/radar-feed.png', alt: 'Feed do Radar com as vagas ordenadas pela nota de compatibilidade (dados de demonstração)', width: 1916, height: 941 },
     metrics: [
-      { value: '800+', label: 'testes automatizados' },
-      { value: 'Web + Mobile', label: 'React e React Native (Expo)' }
+      { value: '~590', label: 'testes automatizados' },
+      { value: '0 a 100', label: 'nota de compatibilidade por vaga' }
     ],
-    demoUrl: 'https://racha-b1d0.onrender.com',
-    repoUrl: 'https://github.com/devJPMello/Racha',
-    extraLinks: [{ label: 'Documentação da API', url: 'https://racha-b1d0.onrender.com/docs' }]
+    demoUrl: 'https://radar-vagas-web.onrender.com',
+    repoUrl: 'https://github.com/devJPMello/Radar'
   },
   {
     id: '3',
